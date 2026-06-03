@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember Bot — Terms of Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0d0d0f;
+      --surface:   #131316;
+      --border:    #222228;
+      --accent:    #f0a020;
+      --accent2:   #e05c10;
+      --text:      #e8e6e1;
+      --muted:     #7a7880;
+      --tag-bg:    #1c1a22;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .35;
+    }
+
+    /* ── Ember glow top ── */
+    body::after {
+      content: '';
+      position: fixed; top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(240,160,32,.18) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative; z-index: 1;
+      padding: 72px 24px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 24px rgba(240,160,32,.35);
+    }
+
+    .logo-name {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-sub {
+      margin-top: 14px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: .78rem;
+      letter-spacing: .06em;
+    }
+
+    .lang-badge {
+      display: inline-flex; gap: 8px; margin-top: 24px;
+    }
+    .lang-badge a {
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+      transition: all .2s;
+    }
+    .lang-badge a.active {
+      background: var(--accent); color: #000;
+    }
+    .lang-badge a:not(.active) {
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .lang-badge a:not(.active):hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Nav tabs ── */
+    nav.tabs {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(13,13,15,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs a {
+      text-decoration: none;
+      padding: 14px 24px;
+      font-size: .82rem; font-weight: 700; letter-spacing: .06em;
+      color: var(--muted);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+    }
+    nav.tabs a:hover { color: var(--text); }
+    nav.tabs a.active { color: var(--accent); border-color: var(--accent); }
+
+    /* ── Main layout ── */
+    main {
+      position: relative; z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── Section block ── */
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    /* ── Article card ── */
+    .article {
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .article:hover { border-color: #333340; }
+
+    .article-head {
+      display: flex; align-items: center; gap: 14px;
+      padding: 22px 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .article-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      color: var(--accent);
+    }
+
+    .article-title {
+      flex: 1;
+      font-size: 1rem; font-weight: 700;
+    }
+
+    .article-chevron {
+      width: 20px; height: 20px;
+      color: var(--muted);
+      transition: transform .25s;
+    }
+    .article.open .article-chevron { transform: rotate(180deg); }
+
+    .article-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    .article.open .article-body { max-height: 800px; }
+
+    .article-content {
+      padding: 0 26px 24px;
+      border-top: 1px solid var(--border);
+      font-size: .93rem;
+      line-height: 1.8;
+      color: #b8b4c0;
+    }
+    .article-content p { margin-top: 14px; }
+    .article-content ul {
+      margin-top: 10px;
+      padding-left: 20px;
+      list-style: none;
+    }
+    .article-content ul li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+    .article-content ul li::before {
+      content: '›';
+      position: absolute; left: 0;
+      color: var(--accent);
+    }
+    .article-content strong { color: var(--text); font-weight: 700; }
+
+    /* ── Warning chip ── */
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px;
+      background: rgba(240,160,32,.1);
+      border: 1px solid rgba(240,160,32,.25);
+      border-radius: 999px;
+      font-size: .73rem; font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 18px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 40px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+      font-family: 'Space Mono', monospace;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Fade-in ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .article {
+      animation: fadeUp .4s ease both;
+    }
+    .article:nth-child(1) { animation-delay: .05s }
+    .article:nth-child(2) { animation-delay: .10s }
+    .article:nth-child(3) { animation-delay: .15s }
+    .article:nth-child(4) { animation-delay: .20s }
+    .article:nth-child(5) { animation-delay: .25s }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">🔥</div>
+    <span class="logo-name">Ember Bot</span>
+  </div>
+  <h1>Terms of Service</h1>
+  <p class="header-sub">Đọc kỹ trước khi sử dụng Bot · Last updated 2026</p>
+  <div class="lang-badge">
+    <a href="#" class="active" onclick="switchLang('vi',this)">🇻🇳 Tiếng Việt</a>
+    <a href="#" onclick="switchLang('en',this)">🇺🇸 English</a>
+  </div>
+</header>
+
+<nav class="tabs" id="tabBar">
+  <a href="#" class="active" onclick="switchSection('tos',this)">Điều khoản Dịch vụ</a>
+  <a href="#" onclick="switchSection('privacy',this)">Chính sách Bảo mật</a>
+  <a href="#" onclick="switchSection('donate',this)">Chính sách Donation</a>
+</nav>
+
+<main>
+
+  <!-- ═══ TIẾNG VIỆT ═══ -->
+  <div class="section visible" id="vi-tos">
+    <div class="chip">📋 ĐIỀU KHOẢN DỊCH VỤ</div>
+
+    <div class="article open" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">01</div>
+        <div class="article-title">Bản chất Dịch vụ</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>Bot Ember hoạt động thuần túy như một <strong>công cụ chỉ mục (indexing tool)</strong> và <strong>thư viện tổng hợp</strong>. Chúng tôi không sở hữu, không biên soạn và không chịu trách nhiệm về nội dung kỹ thuật của các đoạn mã (scripts) được hiển thị.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">02</div>
+        <div class="article-title">Mục đích Sử dụng & Miễn trừ Trách nhiệm</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <ul>
+            <li>Mọi nội dung chỉ dành cho mục đích <strong>nghiên cứu, học tập và thử nghiệm</strong>.</li>
+            <li>Ember <strong>không chịu trách nhiệm</strong> cho bất kỳ thiệt hại nào đối với tài khoản trò chơi hoặc thiết bị cá nhân của người dùng.</li>
+            <li>Người dùng <strong>tự chịu 100% rủi ro</strong> khi thực thi các đoạn mã từ thư viện.</li>
+            <li>Ember không đảm bảo rằng 100% script có thể hoạt động hoặc an toàn, vì có quá nhiều script để kiểm tra 24/7. Nếu có lỗi, vui lòng report để Ember xử lí.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">03</div>
+        <div class="article-title">Chính sách Ủng hộ (Donation)</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <ul>
+            <li>Mọi khoản đóng góp (Donate) là <strong>hành vi tặng cho tự nguyện</strong> để duy trì chi phí máy chủ.</li>
+            <li>Đây <strong>không phải là giao dịch mua bán hàng hóa</strong>. Việc ủng hộ không đi kèm với bất kỳ cam kết nào về tính năng của bot.</li>
+            <li>Chúng tôi <strong>không áp dụng chính sách hoàn tiền (Refund)</strong> dưới mọi hình thức.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">04</div>
+        <div class="article-title">Tranh chấp Pháp lý & Bên thứ ba</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>Mọi vấn đề liên quan đến bản quyền hoặc hành vi can thiệp trò chơi phải được <strong>giải quyết trực tiếp với tác giả gốc</strong> của đoạn mã đó.</p>
+          <p>Ember chỉ là bên trung gian tổng hợp các thông tin đã được chia sẻ công khai và <strong>không liên quan đến các tranh chấp pháp lý</strong> giữa nhà phát hành game và tác giả script.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">05</div>
+        <div class="article-title">Quyền gỡ bỏ (DMCA)</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>Chúng tôi tôn trọng quyền sở hữu trí tuệ. Sau khi bên khiếu nại đã làm việc và có kết quả với tác giả script, chúng tôi sẽ hỗ trợ gỡ bỏ liên kết tổng hợp khỏi hệ thống Ember trong vòng <strong>48–72 giờ làm việc</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ENGLISH ═══ -->
+  <div class="section" id="en-tos">
+    <div class="chip">📋 TERMS OF SERVICE</div>
+
+    <div class="article open" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">01</div>
+        <div class="article-title">Nature of Service</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>Ember is a <strong>content aggregator and indexing tool</strong>. We do not develop, own, or host the technical content of the scripts provided. Our service functions similarly to a <strong>search engine for publicly shared code snippets</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">02</div>
+        <div class="article-title">Educational Use & Limitation of Liability</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <ul>
+            <li>All content provided is for <strong>educational and research purposes only</strong>.</li>
+            <li>Ember and its developers are <strong>not liable</strong> for any game account bans, data loss, or hardware damage.</li>
+            <li>Users assume <strong>100% of the risk</strong> when executing third-party scripts.</li>
+            <li>Ember cannot guarantee that 100% of compiled scripts will work or are safe. If errors occur, please report them so Ember can address them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">03</div>
+        <div class="article-title">Voluntary Donation Policy</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <ul>
+            <li>Any financial support is a <strong>strictly voluntary gift</strong> to help cover server maintenance costs.</li>
+            <li>Donations do <strong>not constitute a commercial transaction</strong> or purchase of services.</li>
+            <li><strong>No refunds will be issued</strong> under any circumstances.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">04</div>
+        <div class="article-title">Legal Inquiries & Third-Party Responsibility</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>Ember is not responsible for the functionality or legal status of shared scripts.</p>
+          <p>Any legal complaints regarding copyright infringement or game interference must be <strong>directed to the original script authors</strong>. Ember acts solely as an intermediary and is <strong>not party to any disputes</strong> between game publishers and script creators.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="article" onclick="toggleArticle(this)">
+      <div class="article-head">
+        <div class="article-num">05</div>
+        <div class="article-title">Takedown Policy (DMCA)</div>
+        <svg class="article-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="article-body">
+        <div class="article-content">
+          <p>We respect intellectual property rights. We will remove indexed content from our system within <strong>48–72 business hours</strong> only after a resolution has been reached between the claimant and the original script author, or upon a valid legal order.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <p style="text-align:center;color:var(--muted);font-size:.82rem;">Bằng cách tiếp tục sử dụng Bot, bạn xác nhận đã <strong style="color:var(--text)">đọc, hiểu và đồng ý</strong> với các điều khoản trên.</p>
+
+</main>
+
+<footer>
+  <p>© 2026 Ember Bot — All rights reserved &nbsp;·&nbsp; <a href="https://discord.gg/dwAwR5X8en">Discord Support</a></p>
+</footer>
+
+<script>
+  let currentLang = 'vi';
+  let currentSection = 'tos';
+
+  const sectionMap = {
+    tos:     { vi: 'Điều khoản Dịch vụ', en: 'Terms of Service' },
+    privacy: { vi: 'Chính sách Bảo mật', en: 'Privacy Policy' },
+    donate:  { vi: 'Chính sách Donation', en: 'Donation Policy' }
+  };
+
+  function switchLang(lang, el) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-badge a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    renderSection();
+    return false;
+  }
+
+  function switchSection(sec, el) {
+    currentSection = sec;
+    document.querySelectorAll('nav.tabs a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    renderSection();
+    return false;
+  }
+
+  function renderSection() {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    const id = `${currentLang}-${currentSection}`;
+    const target = document.getElementById(id);
+    if (target) target.classList.add('visible');
+    // update tab labels
+    const tabs = document.querySelectorAll('nav.tabs a');
+    const keys = ['tos','privacy','donate'];
+    tabs.forEach((t,i) => {
+      if (keys[i]) t.textContent = sectionMap[keys[i]][currentLang];
+    });
+  }
+
+  function toggleArticle(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
